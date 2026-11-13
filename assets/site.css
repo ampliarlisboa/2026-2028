@@ -1,0 +1,239 @@
+/* AMPLIAR LISBOA · folha de estilos única (sem frameworks)
+   Segue as "Regras da marca" e o "Guia da marca" (slides de novembro de 2026). */
+@font-face{font-family:"Freckle Face";src:url(freckle-face.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url(permanent-marker.woff2) format("woff2");font-display:swap}
+
+:root{
+  /* Marca */
+  --pinheiro:#3B6B4B; --musgo:#22301F; --papoila:#D9382C; --papoila-clara:#F0574A;
+  --creme:#F6F1E9; --papel:#EDE8D6; --preto:#1C1C1A; --foto:#D9D3C0;
+  /* Cores do desenho (fundos alternativos) */
+  --terracota:#B4542F; --ocre:#F3B045; --amarelo:#E9A94E; --salmao:#EE9C78;
+  --rio:#3F7FB5; --ceu:#7FAEDD; --pessego:#F6DCC2; --ponte:#A8232A; --branco:#FFFFFF;
+  /* Letras */
+  --mao:"Freckle Face","Comic Sans MS",cursive;
+  --nome:"Permanent Marker","Marker Felt",cursive;
+  --texto:"Avenir Next",Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --larg:72rem;
+  --suave:cubic-bezier(.22,.8,.25,1);
+  --rasgo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='18' preserveAspectRatio='none'%3E%3Cpath d='M0 18L0 5.2L4 2.7L12 7.8L18 2.4L22 4.4L26 14.3L32 8.3L36 7.8L42 2.5L50 6.2L63 5.1L69 3.0L75 5.7L79 7.6L89 8.8L97 6.7L105 5.0L111 2.8L121 10.8L129 12.1L142 6.2L148 11.3L152 9.6L160 5.4L170 7.8L174 11.4L178 2.6L191 11.9L199 9.2L207 2.2L213 8.1L219 13.7L225 6.0L235 2.8L248 8.8L258 10.6L268 11.9L278 11.6L284 3.5L288 6.8L296 8.8L309 5.7L315 8.9L328 8.5L338 11.0L351 5.9L355 6.8L361 2.7L367 3.1L371 2.0L375 11.5L379 10.7L385 8.3L398 9.6L408 11.9L418 9.1L426 9.4L432 7.2L445 5.6L449 9.6L453 9.0L461 11.1L467 7.3L475 8.4L481 10.1L487 4.0L491 11.9L501 4.6L509 6.5L517 11.6L523 3.0L531 4.0L544 10.4L552 14.0L556 11.1L562 6.8L570 2.9L580 6.6L584 9.2L590 2.3L600 5.2L600 18Z'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--musgo);font:500 1.0625rem/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.envolve{max-width:var(--larg);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;z-index:99;background:var(--creme);padding:.5rem 1rem}
+
+/* ── PAPEL ANTIGO ─────────────────────────────────────────
+   Cada fundo é uma cor + riscos de pastel (riscos.webp, mosaico tirado dos posts).
+   As fotografias de pessoas nunca levam papel por cima.                         */
+.fundo{background:url(riscos.webp) 0 0/500px auto,var(--cor);color:var(--tinta);
+  --cor:var(--papel);--tinta:var(--musgo);--sombra:#CFC6AE;--titulo:var(--musgo);--ampliar:var(--pinheiro);--lisboa:var(--papoila);--destaque:var(--papoila)}
+.f-papel{--cor:var(--papel)}
+.f-pinheiro{--cor:var(--pinheiro);--tinta:var(--creme);--sombra:#2A4E36;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--papoila-clara);--destaque:var(--ocre)}
+.f-terracota{--cor:var(--terracota);--tinta:var(--creme);--sombra:#8E3E20;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--ocre);--destaque:var(--ocre)}
+.f-rio{--cor:var(--rio);--tinta:var(--creme);--sombra:#2E5F8A;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--ocre);--destaque:var(--ocre)}
+/* No amarelo: AMPLIAR a branco; o que seria verde ou vermelho passa a preto */
+.f-amarelo{--cor:var(--amarelo);--tinta:var(--preto);--sombra:#C58A35;--titulo:var(--preto);--ampliar:var(--branco);--lisboa:var(--preto);--destaque:var(--preto)}
+.f-pessego{--cor:var(--pessego);--sombra:#D8BFA4;--titulo:var(--terracota)}
+
+/* Lettering AMPLIAR LISBOA: Freckle Face, contorno de pastel e riscos dentro das letras */
+.pastel{filter:url(#pastel)}
+.marca{margin:0;font-family:var(--mao);font-weight:400;line-height:.86;font-size:clamp(3.2rem,11vw,7rem);text-transform:uppercase}
+.marca span{display:block;background:url(riscos.webp) 0 0/320px auto,var(--c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca span:first-child{--c:var(--ampliar)}
+.marca span+span{--c:var(--lisboa)}
+
+/* Lista A · sempre no canto oposto ao AMPLIAR LISBOA */
+.lista-a{font-weight:700;font-size:.85rem;line-height:1.25;text-align:right;margin:0}
+
+/* Canto: AMPLIAR LISBOA em baixo à esquerda, Lista A em baixo à direita */
+.canto{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+
+/* Títulos */
+h2,.titulo{font-family:var(--mao);font-weight:400;font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.02;margin:0 0 .5em;color:var(--titulo)}
+.intro{max-width:40rem;margin:-.4rem 0 2.5rem}
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+.contador{font-weight:700;font-size:.95rem;float:right;margin-top:.6rem}
+
+/* Topo */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.topo nav ul{display:flex;flex-wrap:wrap;gap:.5rem .6rem;list-style:none;margin:0;padding:0}
+.topo nav a{display:block;font-family:var(--mao);font-size:1.1rem;text-decoration:none;color:var(--pinheiro);background:var(--creme);padding:.2rem .7rem;box-shadow:3px 3px 0 #CFC6AE}
+.topo nav li:nth-child(odd) a{rotate:-1.5deg}.topo nav li:nth-child(even) a{rotate:1.2deg}
+.topo nav a:hover{color:var(--papoila);rotate:0deg}
+
+/* Capa */
+.capa{display:grid;gap:2rem;padding-block:1rem 3.5rem}
+.capa .polaroid{justify-self:end;max-width:48rem;rotate:1.5deg}
+@media (min-width:56rem){.capa{grid-template-columns:1fr 1.45fr;align-items:end;row-gap:1.4rem}.capa>.canto{display:contents}.capa .polaroid{grid-column:2;grid-row:1}.capa .marca{grid-column:1;grid-row:1}.capa .lista-a{grid-column:2;grid-row:2}}
+
+/* ── POLAROID ── moldura creme, foto #D9D3C0, sombra sólida da cor do fundo, fita colorida */
+.polaroid{position:relative;margin:0;background:var(--creme);padding:.75rem .75rem 0;box-shadow:7px 8px 0 var(--sombra)}
+.polaroid img,.polaroid .foto{display:block;aspect-ratio:1;width:100%;object-fit:cover;background:var(--foto)}
+.polaroid.larga img{aspect-ratio:5/4}
+.polaroid figcaption{text-align:center;padding:.6rem .2rem .75rem;line-height:1.15;color:var(--musgo)}
+.polaroid .nome{font-family:var(--nome);font-size:1.02rem}
+.polaroid .num{font-family:var(--nome);color:var(--papoila);margin-right:.3rem}
+.polaroid small{display:block;font:500 .78rem/1.3 var(--texto);color:#55594F;margin-top:.15rem}
+.f-amarelo .polaroid .num{color:var(--preto)}
+/* fita-cola */
+.fita::before{content:"";position:absolute;z-index:2;top:-.65rem;left:50%;width:44%;max-width:7.5rem;height:1.25rem;translate:-50% 0;rotate:var(--rot,-2deg);background:var(--fita,var(--ocre));opacity:.9}
+li:nth-child(8n+1)>.fita{--fita:var(--terracota)} li:nth-child(8n+2)>.fita{--fita:var(--amarelo);--rot:1.5deg}
+li:nth-child(8n+3)>.fita{--fita:var(--rio)} li:nth-child(8n+4)>.fita{--fita:var(--pessego);--rot:2deg}
+li:nth-child(8n+5)>.fita{--fita:var(--papoila)} li:nth-child(8n+6)>.fita{--fita:var(--salmao);--rot:-1deg}
+li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--ocre);--rot:1deg}
+.capa .fita::before{--fita:var(--papoila);left:18%}
+
+/* Grelhas de polaroids */
+.grelha{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.6rem,3.5vw,2.6rem) clamp(1.1rem,3vw,2.2rem)}
+.efetivos{grid-template-columns:repeat(auto-fill,minmax(min(11rem,44%),1fr))}
+.suplentes{grid-template-columns:repeat(auto-fill,minmax(min(9rem,44%),1fr))}
+.suplentes .nome{font-size:.92rem}
+.grelha li:nth-child(4n+1) .polaroid{rotate:-1.8deg}
+.grelha li:nth-child(4n+2) .polaroid{rotate:1.4deg}
+.grelha li:nth-child(4n+3) .polaroid{rotate:-.7deg}
+.grelha li:nth-child(4n) .polaroid{rotate:2deg}
+.grelha .polaroid{transition:rotate .4s var(--suave),scale .4s var(--suave),box-shadow .4s var(--suave)}
+.grelha .polaroid:hover{rotate:0deg;scale:1.07;z-index:3;box-shadow:10px 12px 0 var(--sombra)}
+/* foto inteira, sem zoom: a moldura segue as proporções da fotografia */
+.polaroid img.inteira{aspect-ratio:auto;object-fit:contain}
+
+/* ── MAPA ── freguesias a pinheiro, contornos papel, polaroids pequeninas */
+.mapa-caixa{display:grid;gap:2rem}
+@media (min-width:56rem){.mapa-caixa{grid-template-columns:1.5fr 1fr;align-items:start}}
+.mapa{width:100%;height:auto}
+.mapa{overflow:visible}
+.mapa path{fill:var(--pinheiro);stroke:var(--papel);stroke-width:2;stroke-linejoin:round;cursor:pointer;transition:fill .35s var(--suave)}
+.mapa path:focus{outline:none}
+.mapa path.ativa{fill:var(--terracota)}
+/* lupa: cópia da freguesia por baixo do cursor, por cima das vizinhas, que cresce suavemente */
+.mapa .lupa{pointer-events:none}
+.mapa .lupa path{fill:var(--musgo);transform-box:fill-box;transform-origin:center;scale:1;transition:scale .4s var(--suave),fill .35s;filter:drop-shadow(4px 5px 0 #CFC6AE)}
+.mapa .lupa path.ativa{fill:var(--terracota)}
+.mapa .lupa path.on{scale:1.07}
+.mapa .mini rect.m{fill:var(--creme)}
+.mapa .mini rect.s{fill:#CFC6AE}
+.mapa .mini rect.f{fill:var(--foto)}
+.mapa .pol{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:scale .4s var(--suave),opacity .5s var(--suave)}
+.mapa .pol:hover{scale:1.6}
+.mapa .pol.foi{opacity:.25}
+.etiqueta-mapa{background:var(--creme);padding:1.3rem 1.4rem;box-shadow:7px 8px 0 #CFC6AE;rotate:-1deg;position:relative}
+.etiqueta-mapa h3{font-family:var(--mao);font-weight:400;font-size:1.8rem;margin:0 0 .4rem;color:var(--papoila)}
+.etiqueta-mapa ul{margin:0;padding:0;list-style:none}
+.etiqueta-mapa .quem{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:1.4rem 1rem;margin-top:1.2rem}
+.etiqueta-mapa .quem:empty{display:none}
+.quem .polaroid{padding:.45rem .45rem 0;box-shadow:5px 6px 0 #CFC6AE;transition:scale .4s var(--suave),rotate .4s var(--suave)}
+.quem li:nth-child(odd) .polaroid{rotate:-2deg}.quem li:nth-child(even) .polaroid{rotate:1.8deg}
+.quem .polaroid:hover{scale:1.08;rotate:0deg}
+.quem figcaption{padding:.45rem .1rem .55rem}
+.quem .nome{font-size:.9rem}
+.quem small{font-size:.72rem}
+
+/* ── PROPOSTAS ── cards creme com número em Freckle Face */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:2rem 1.6rem;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}
+.card{background:url(riscos.webp) 0 0/500px auto,var(--creme);color:var(--musgo);padding:1.2rem 1.4rem 1.5rem;height:100%;box-shadow:7px 8px 0 var(--sombra)}
+.cards li:nth-child(odd) .card{rotate:-1deg}.cards li:nth-child(even) .card{rotate:.8deg}
+.card,.objetivos li{transition:scale .4s var(--suave),rotate .4s var(--suave),box-shadow .4s var(--suave)}
+.cards li{position:relative}
+.cards li:hover{z-index:2}
+.cards .card:hover,.objetivos li:hover{scale:1.05;rotate:0deg;box-shadow:10px 12px 0 var(--sombra)}
+.card .n{font-family:var(--mao);font-size:2rem;line-height:1;color:var(--papoila)}
+.card h3{font-weight:700;font-size:1.15rem;margin:.5rem 0 .35rem}
+.card p{margin:0;font-size:.95rem}
+
+/* ── EVENTOS ── rótulo em papel rasgado, data em fita escura */
+.eventos{grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr))}
+.evento .foto{aspect-ratio:4/3}
+.rotulo{position:absolute;top:1.3rem;left:-.6rem;background:var(--creme);color:var(--papoila);font-family:var(--mao);font-size:1.2rem;padding:.35rem 1.4rem .35rem .9rem;rotate:-1.5deg;
+  -webkit-mask:var(--rasgo) right/14px 100% no-repeat,linear-gradient(#000 0 0) left/calc(100% - 12px) 100% no-repeat;mask:var(--rasgo) right/14px 100% no-repeat,linear-gradient(#000 0 0) left/calc(100% - 12px) 100% no-repeat}
+.f-amarelo .rotulo{color:var(--preto)}
+.data{display:inline-block;background:url(riscos.webp) 0 0/300px auto,var(--musgo);color:var(--creme);font-weight:700;font-size:.9rem;padding:.4rem 1rem;margin:-1.4rem 0 .4rem -1.2rem;position:relative}
+.local{display:block;font-weight:600;font-size:.85rem;color:#55594F}
+.evento figcaption{text-align:left}
+.evento .titulo-evento{display:block;font-weight:700;font-size:1.05rem}
+
+/* Botão */
+.botao{display:inline-block;font-family:var(--mao);font-size:1.4rem;text-decoration:none;background:var(--creme);color:var(--papoila);padding:.6rem 1.4rem;rotate:-1.5deg;box-shadow:6px 6px 0 var(--sombra)}
+.botao:hover{rotate:0deg}
+
+/* Rodapé */
+.rodape{padding-block:3.5rem 2.2rem}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+
+/* ── DESEJO POLÍTICO ── texto da moção ao lado da ilustração vertical */
+.desejo{display:grid;gap:2.5rem}
+@media (min-width:56rem){.desejo{grid-template-columns:1.35fr 1fr;align-items:start}}
+.desejo .polaroid{rotate:-1.5deg;max-width:24rem;justify-self:center}
+@media (min-width:56rem){.desejo .polaroid{position:sticky;top:2.5rem}}
+.desejo .polaroid img{aspect-ratio:4/5}
+.texto p{margin:0 0 1rem;max-width:40rem}
+.texto h3{font-weight:700;font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--titulo)}
+.fecho{font-family:var(--mao);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;color:var(--terracota);margin:2rem 0 0}
+
+/* ── OBJETIVOS ── A, B, C, D */
+.objetivos{list-style:none;margin:0 0 3.5rem;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
+.objetivos li{display:flex;gap:.8rem;align-items:baseline;font-weight:600;font-size:.95rem;background:url(riscos.webp) 0 0/500px auto,var(--creme);color:var(--musgo);padding:1rem 1.1rem;box-shadow:6px 7px 0 var(--sombra)}
+.objetivos li:nth-child(odd){rotate:-.8deg}.objetivos li:nth-child(even){rotate:.7deg}
+.objetivos .l{font-family:var(--mao);font-size:2.2rem;line-height:1;color:var(--papoila);flex:none}
+.capitulo{font-family:var(--mao);font-weight:400;font-size:1.7rem;color:var(--titulo);margin:3.2rem 0 1.4rem}
+.capitulo:first-of-type{margin-top:0}
+.card .obj{font-weight:700}
+.mais{margin-top:3rem}
+
+/* ── SUBPÁGINA DA MOÇÃO ── como no PDF a cores: aberturas de capítulo a cor, texto em folhas de papel */
+.f-papoila{--cor:var(--papoila);--tinta:var(--creme);--sombra:#A12A20;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--ocre);--destaque:var(--ocre)}
+.capa-mocao .rosto{align-self:center}
+.sub-capa{font-size:1.15rem;line-height:1.5;margin:0 0 1rem}
+.sub-capa strong{font-size:1.45rem}
+.ano{font-family:var(--mao);font-size:1.8rem;color:var(--papoila);margin:0}
+@media (min-width:56rem){
+  .capa-mocao{grid-template-columns:1fr 1.3fr}
+  .capa-mocao .polaroid{grid-column:2;grid-row:1/3}
+  .capa-mocao .rosto{grid-column:1;grid-row:1}
+  .capa-mocao .marca{grid-column:1;grid-row:2;align-self:end}
+  .capa-mocao .lista-a{grid-column:2;grid-row:3}
+}
+.abre{min-height:clamp(16rem,55vh,30rem);display:flex;align-items:center;padding-block:4rem}
+.abre .envolve{width:100%}
+.abre h2{font-size:clamp(2.4rem,6.5vw,4.4rem);max-width:16ch;margin:0}
+.traco{display:block;width:4.5rem;height:.4rem;background:var(--ocre);margin-bottom:1.2rem}
+.f-amarelo .traco{background:var(--preto)}
+.folha{padding-block:clamp(3rem,7vw,5rem)}
+.colunas{font-size:1rem;line-height:1.6}
+@media (min-width:60rem){.colunas{columns:2;column-gap:3.5rem}}
+.colunas>*{break-inside:avoid-column}
+.colunas p{margin:0 0 .9rem}
+.colunas h3,.colunas h4{font-family:var(--mao);font-weight:400;color:var(--pinheiro);line-height:1.1;break-after:avoid}
+.colunas h3{font-size:1.75rem;margin:0 0 .8rem}
+.colunas h4{font-size:1.4rem;margin:1.8rem 0 .5rem}
+.colunas h5{font-size:1.02rem;font-weight:700;margin:1.3rem 0 .4rem;break-after:avoid}
+.colunas>h3:first-child,.colunas>h4:first-child{margin-top:0}
+.objetivo b,.indicador b{color:var(--papoila)}
+.objetivo,.indicador{font-size:.97rem}
+.pontos{margin:0 0 1rem;padding-left:1.15rem}
+.pontos>li{margin-bottom:.45rem;break-inside:avoid}
+.pontos li::marker{color:var(--papoila)}
+.pontos ul{padding-left:1.1rem;margin:.4rem 0 0}
+.pontos .sub{display:block;margin-top:.35rem}
+.sep{text-align:center;color:var(--papoila)}
+.folha .fecho{color:var(--terracota);break-inside:avoid}
+.letra{margin-bottom:1.1rem}
+.letra .l{font-family:var(--mao);font-size:2rem;line-height:1;color:var(--papoila)}
+.seta-l{color:var(--papoila);font-weight:700}
+.seta{padding-left:1.6rem}
+.crono{list-style:none;counter-reset:c;margin:0 0 1.5rem;padding:0;display:grid;gap:.8rem}
+.crono li{counter-increment:c;display:flex;gap:.9rem;align-items:baseline;background:url(riscos.webp) 0 0/500px auto,var(--creme);padding:.75rem 1rem;box-shadow:5px 6px 0 var(--sombra);transition:scale .4s var(--suave),rotate .4s var(--suave)}
+.crono li::before{content:counter(c,decimal-leading-zero);font-family:var(--mao);font-size:1.5rem;color:var(--papoila);line-height:1}
+.crono li:nth-child(odd){rotate:-.6deg}.crono li:nth-child(even){rotate:.5deg}
+.crono li:hover{scale:1.03;rotate:0deg}
+.pe{display:flex;gap:.6rem;align-items:baseline;border-top:1px solid currentColor;margin:2.5rem 0 0;padding-top:.6rem;font-size:.75rem;opacity:.8}
+.mini-marca{font-family:var(--mao);text-transform:uppercase;font-size:.95rem;color:var(--pinheiro)}
+.indice{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem 3rem;grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr))}
+.indice>li>a{font-weight:700;font-size:1.05rem;text-decoration:none;display:inline-block;transition:color .3s,translate .3s var(--suave)}
+.indice>li>a:hover{color:var(--papoila);translate:.3rem 0}
+.indice ul{list-style:none;margin:.3rem 0 0;padding-left:1rem;font-size:.92rem}
