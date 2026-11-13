@@ -187,3 +187,15 @@ O GitHub Pages já comprime o HTML/CSS/JS e serve tudo por CDN. Não é preciso 
 - **Subpágina `mocao.html`:** a moção como no PDF a cores (capa, índice, aberturas de capítulo a cor, texto a duas colunas em papel). Texto copiado tal e qual da "Moção colorida". Só no fim, o botão para descarregar a moção formal em PDF.
   - O PDF formal fica no alojamento de ficheiros (Cloudinary ou 2.º repositório), não neste repositório. No protótipo aponta para `imagens/mocao-formal.pdf`.
 - **`_ferramentas/`:** geradores (`gerar.py`, `gerar_mocao.py`) e modelos. Correm com `python3 gerar.py` dentro dessa pasta. Não vão para o GitHub Pages (acrescentar ao `.gitignore` se preferires).
+
+## Atualização (13 nov. 2026, tarde)
+
+- **Letra nova:** o lettering passou de Freckle Face para **Gochi Hand** (`assets/gochi-hand.woff2`, 19 KB), com o contorno rugoso de pastel (filtro `#pastel`), como nas cópias "· Gochi Hand" do Affinity e do Canva. O ícone é o A da Gochi Hand.
+- **AMPLIAR LISBOA escrito ao abrir:** na capa, cada letra é um contorno da Gochi Hand em SVG; o traço é desenhado e depois pintado (só CSS). Com "reduzir movimento" aparece logo pronto.
+- **Polaroids que viram:** ao passar o cursor (ou tocar, no telemóvel) a polaroid vira e mostra a biografia. As biografias vão no dicionário `bios` de `_ferramentas/gerar.py` (número → texto, até ~250 caracteres).
+- **Formulário "Tens uma ideia?":** para Lisboa ou para o GCL, com tema, freguesia, ideia e contacto opcional. Grava numa folha Google (gratuita) através de um Apps Script:
+  1. Abrir a folha **Ampliar Lisboa · Ideias e sugestões (site)** no Google Drive.
+  2. Extensões › Apps Script › colar `_ferramentas/formulario/Codigo.gs` › guardar.
+  3. Implementar › Nova implementação › Aplicação Web · Executar como: eu · Acesso: Qualquer pessoa › copiar o URL `/exec`.
+  4. Pôr esse URL em `data-destino` do `<form class="ideias-form">` (no `_ferramentas/index.tpl.html`) e voltar a gerar.
+  - Tem armadilha para robôs (campo escondido) e proteção contra fórmulas na folha. Alternativas gratuitas: Tally (com ligação ao Google Sheets) ou Supabase.

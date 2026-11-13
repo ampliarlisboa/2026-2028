@@ -1,6 +1,6 @@
 /* AMPLIAR LISBOA · folha de estilos única (sem frameworks)
    Segue as "Regras da marca" e o "Guia da marca" (slides de novembro de 2026). */
-@font-face{font-family:"Freckle Face";src:url(freckle-face.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(gochi-hand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Permanent Marker";src:url(permanent-marker.woff2) format("woff2");font-display:swap}
 
 :root{
@@ -11,7 +11,7 @@
   --terracota:#B4542F; --ocre:#F3B045; --amarelo:#E9A94E; --salmao:#EE9C78;
   --rio:#3F7FB5; --ceu:#7FAEDD; --pessego:#F6DCC2; --ponte:#A8232A; --branco:#FFFFFF;
   /* Letras */
-  --mao:"Freckle Face","Comic Sans MS",cursive;
+  --mao:"Gochi Hand","Comic Sans MS",cursive;
   --nome:"Permanent Marker","Marker Felt",cursive;
   --texto:"Avenir Next",Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --larg:72rem;
@@ -40,10 +40,10 @@ a{color:inherit}
 .f-amarelo{--cor:var(--amarelo);--tinta:var(--preto);--sombra:#C58A35;--titulo:var(--preto);--ampliar:var(--branco);--lisboa:var(--preto);--destaque:var(--preto)}
 .f-pessego{--cor:var(--pessego);--sombra:#D8BFA4;--titulo:var(--terracota)}
 
-/* Lettering AMPLIAR LISBOA: Freckle Face, contorno de pastel e riscos dentro das letras */
+/* Lettering AMPLIAR LISBOA: Gochi Hand com contorno rugoso de pastel (filtro #pastel) */
 .pastel{filter:url(#pastel)}
-.marca{margin:0;font-family:var(--mao);font-weight:400;line-height:.86;font-size:clamp(3.2rem,11vw,7rem);text-transform:uppercase}
-.marca span{display:block;background:url(riscos.webp) 0 0/320px auto,var(--c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca{margin:0;font-family:var(--mao);font-weight:400;line-height:.86;font-size:clamp(2.8rem,9vw,5.6rem);text-transform:uppercase}
+.marca span{display:block;color:var(--c)}
 .marca span:first-child{--c:var(--ampliar)}
 .marca span+span{--c:var(--lisboa)}
 
@@ -93,12 +93,24 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .efetivos{grid-template-columns:repeat(auto-fill,minmax(min(11rem,44%),1fr))}
 .suplentes{grid-template-columns:repeat(auto-fill,minmax(min(9rem,44%),1fr))}
 .suplentes .nome{font-size:.92rem}
-.grelha li:nth-child(4n+1) .polaroid{rotate:-1.8deg}
-.grelha li:nth-child(4n+2) .polaroid{rotate:1.4deg}
-.grelha li:nth-child(4n+3) .polaroid{rotate:-.7deg}
-.grelha li:nth-child(4n) .polaroid{rotate:2deg}
-.grelha .polaroid{transition:rotate .4s var(--suave),scale .4s var(--suave),box-shadow .4s var(--suave)}
-.grelha .polaroid:hover{rotate:0deg;scale:1.07;z-index:3;box-shadow:10px 12px 0 var(--sombra)}
+.grelha li:nth-child(4n+1)>*{rotate:-1.8deg}
+.grelha li:nth-child(4n+2)>*{rotate:1.4deg}
+.grelha li:nth-child(4n+3)>*{rotate:-.7deg}
+.grelha li:nth-child(4n)>*{rotate:2deg}
+.grelha li>*{transition:rotate .4s var(--suave),scale .4s var(--suave)}
+.grelha .evento:hover,.grelha .vira:hover,.grelha .vira:focus-visible,.grelha .vira.virada{rotate:0deg;scale:1.07;z-index:3}
+
+/* ── POLAROID QUE VIRA ── ao passar o cursor (ou tocar) mostra a biografia no verso */
+.vira{position:relative;display:grid;perspective:1200px;cursor:pointer;outline-offset:6px}
+.vira>.polaroid{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s var(--suave),box-shadow .4s var(--suave)}
+.vira>.verso{transform:rotateY(180deg);padding:1rem .9rem;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;text-align:center;overflow:hidden}
+.vira:hover>.frente,.vira:focus-visible>.frente,.vira.virada>.frente{transform:rotateY(-180deg)}
+.vira:hover>.verso,.vira:focus-visible>.verso,.vira.virada>.verso{transform:rotateY(0)}
+.vira:hover>.polaroid,.vira.virada>.polaroid{box-shadow:10px 12px 0 var(--sombra)}
+.verso .bio{margin:0;font-size:.82rem;line-height:1.4;color:var(--musgo);flex:1;display:flex;align-items:center;justify-content:center}
+.verso .bio.vazia{font-style:italic;opacity:.75}
+.verso .assina{margin:0;line-height:1.15;color:var(--musgo)}
+.suplentes .verso{padding:.7rem .6rem}.suplentes .verso .bio{font-size:.72rem}
 /* foto inteira, sem zoom: a moldura segue as proporções da fotografia */
 .polaroid img.inteira{aspect-ratio:auto;object-fit:contain}
 
@@ -126,9 +138,11 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .etiqueta-mapa ul{margin:0;padding:0;list-style:none}
 .etiqueta-mapa .quem{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:1.4rem 1rem;margin-top:1.2rem}
 .etiqueta-mapa .quem:empty{display:none}
-.quem .polaroid{padding:.45rem .45rem 0;box-shadow:5px 6px 0 #CFC6AE;transition:scale .4s var(--suave),rotate .4s var(--suave)}
-.quem li:nth-child(odd) .polaroid{rotate:-2deg}.quem li:nth-child(even) .polaroid{rotate:1.8deg}
-.quem .polaroid:hover{scale:1.08;rotate:0deg}
+.quem .verso .bio{font-size:.68rem}
+.quem .polaroid{padding:.45rem .45rem 0;box-shadow:5px 6px 0 #CFC6AE}
+.quem li:nth-child(odd)>*{rotate:-2deg}.quem li:nth-child(even)>*{rotate:1.8deg}
+.quem .vira{transition:scale .4s var(--suave),rotate .4s var(--suave)}
+.quem .vira:hover,.quem .vira.virada{scale:1.08;rotate:0deg}
 .quem figcaption{padding:.45rem .1rem .55rem}
 .quem .nome{font-size:.9rem}
 .quem small{font-size:.72rem}
@@ -240,3 +254,39 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .indice>li>a{font-weight:700;font-size:1.05rem;text-decoration:none;display:inline-block;transition:color .3s,translate .3s var(--suave)}
 .indice>li>a:hover{color:var(--papoila);translate:.3rem 0}
 .indice ul{list-style:none;margin:.3rem 0 0;padding-left:1rem;font-size:.92rem}
+
+/* ── LETTERING ESCRITO ── ao abrir, cada letra é desenhada e depois pintada */
+.escrita{display:block;width:clamp(14rem,40vw,25rem);height:auto;overflow:visible}
+.escrita .a{--c:var(--ampliar)}.escrita .l{--c:var(--lisboa)}
+.escrita path{fill:var(--c);fill-opacity:0;stroke:var(--c);stroke-width:30;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;
+  animation:traco .6s cubic-bezier(.45,0,.3,1) calc(var(--i)*.14s + .25s) forwards,tinta .4s ease calc(var(--i)*.14s + .65s) forwards}
+@keyframes traco{to{stroke-dashoffset:0}}
+@keyframes tinta{to{fill-opacity:1}}
+@media (prefers-reduced-motion:reduce){.escrita path{fill-opacity:1;stroke-dashoffset:0}}
+
+/* ── IDEIAS ── formulário numa folha creme, como uma polaroid grande */
+.ideias{display:grid;gap:2.5rem}
+@media (min-width:56rem){.ideias{grid-template-columns:1fr 1.4fr;align-items:start}}
+.ideias-form{padding:1.6rem 1.5rem 1.4rem;rotate:.6deg;display:grid;gap:1rem;color:var(--musgo)}
+.ideias-form label{display:grid;gap:.35rem;font-weight:700;font-size:.92rem}
+.ideias-form small{font-weight:500;color:var(--musgo);opacity:.75}
+.ideias-form input:not([type=radio]):not([type=checkbox]),.ideias-form select,.ideias-form textarea{font:500 1rem/1.4 var(--texto);color:var(--musgo);background:var(--papel);border:2px solid #CFC6AE;border-radius:0;padding:.6rem .7rem;width:100%;transition:border-color .25s,background .25s}
+.ideias-form :is(input,select,textarea):focus{outline:none;border-color:var(--pinheiro);background:var(--creme)}
+.ideias-form textarea{resize:vertical;min-height:8rem}
+.duas{display:grid;gap:1rem}
+@media (min-width:36rem){.duas{grid-template-columns:1fr 1fr}}
+.para{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.para legend{font-weight:700;font-size:.92rem;margin-bottom:.5rem;float:left;width:100%}
+.para label{display:block}
+.para input{position:absolute;opacity:0}
+.para span{display:inline-block;font-family:var(--mao);font-size:1.3rem;padding:.25rem 1rem;background:var(--papel);box-shadow:3px 3px 0 #CFC6AE;cursor:pointer;transition:background .25s,color .25s,rotate .3s var(--suave)}
+.para input:checked+span{background:var(--pinheiro);color:var(--creme);rotate:-1.5deg}
+.para input:focus-visible+span{outline:3px solid var(--ocre);outline-offset:3px}
+.ideias-form .caixa{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.ideias-form .caixa input{margin-top:.25rem;accent-color:var(--pinheiro)}
+.robo{position:absolute!important;left:-999em}
+.ideias-form .botao{justify-self:start;border:0;cursor:pointer;background:var(--pinheiro);color:var(--creme);box-shadow:6px 6px 0 #CFC6AE;transition:rotate .3s var(--suave),scale .3s var(--suave)}
+.ideias-form .botao:hover{scale:1.05}
+.ideias-form .botao[disabled]{opacity:.6;cursor:wait}
+.estado{margin:0;font-weight:700;min-height:1.4em}
+.estado.ok{color:var(--pinheiro)}.estado.erro{color:var(--papoila)}

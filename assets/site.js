@@ -1,4 +1,35 @@
-// AMPLIAR LISBOA · único script do site (~2 KB). O site funciona sem ele; só dá vida ao mapa.
+// AMPLIAR LISBOA · único script do site. O site funciona sem ele.
+
+// Polaroids que viram: no telemóvel (sem cursor) um toque vira e desvira; Enter também
+document.addEventListener('click', e => {
+  const v = e.target.closest('.vira');
+  document.querySelectorAll('.vira.virada').forEach(o => o !== v && o.classList.remove('virada'));
+  if (v && !matchMedia('(hover:hover)').matches) v.classList.toggle('virada');
+});
+document.addEventListener('keydown', e => {
+  const v = e.target.closest?.('.vira');
+  if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v.classList.toggle('virada'); }
+});
+
+// Formulário de ideias → folha de cálculo (Google Apps Script, ver README)
+(() => {
+  const f = document.querySelector('.ideias-form');
+  if (!f) return;
+  const estado = f.querySelector('.estado'), botao = f.querySelector('button');
+  const diz = (t, c) => { estado.textContent = t; estado.className = 'estado ' + c; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!f.ideia.value.trim()) { diz('Escreve a tua ideia antes de enviar.', 'erro'); f.ideia.focus(); return; }
+    if (!f.dataset.destino) { diz('Formulário em teste: ainda não está ligado à folha de cálculo.', 'erro'); return; }
+    botao.disabled = true; diz('A enviar…', '');
+    try {
+      await fetch(f.dataset.destino, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) });
+      f.reset(); diz('Obrigado! A tua ideia chegou até nós.', 'ok');
+    } catch { diz('Não foi possível enviar. Tenta outra vez daqui a pouco.', 'erro'); }
+    botao.disabled = false;
+  });
+})();
+
 (() => {
   const mapa = document.querySelector('.mapa');
   if (!mapa) return;
