@@ -78,7 +78,7 @@ section{padding-block:clamp(3.5rem,8vw,6rem)}
 .polaroid figcaption{text-align:center;padding:.6rem .2rem .75rem;line-height:1.15;color:var(--musgo)}
 .polaroid .nome{font-family:var(--nome);font-size:1.02rem}
 .polaroid .num{font-family:var(--nome);color:var(--papoila);margin-right:.3rem}
-.polaroid small{display:block;font:500 .78rem/1.3 var(--texto);color:#55594F;margin-top:.15rem}
+.polaroid small{display:block;font:500 .78rem/1.3 var(--texto);color:var(--musgo);margin-top:.15rem}
 .f-amarelo .polaroid .num{color:var(--preto)}
 /* fita-cola */
 .fita::before{content:"";position:absolute;z-index:2;top:-.65rem;left:50%;width:44%;max-width:7.5rem;height:1.25rem;translate:-50% 0;rotate:var(--rot,-2deg);background:var(--fita,var(--ocre));opacity:.9}
@@ -151,8 +151,11 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .rotulo{position:absolute;top:1.3rem;left:-.6rem;background:var(--creme);color:var(--papoila);font-family:var(--mao);font-size:1.2rem;padding:.35rem 1.4rem .35rem .9rem;rotate:-1.5deg;
   -webkit-mask:var(--rasgo) right/14px 100% no-repeat,linear-gradient(#000 0 0) left/calc(100% - 12px) 100% no-repeat;mask:var(--rasgo) right/14px 100% no-repeat,linear-gradient(#000 0 0) left/calc(100% - 12px) 100% no-repeat}
 .f-amarelo .rotulo{color:var(--preto)}
+/* No amarelo, o que seria verde ou vermelho passa a preto: data e fitas */
+.f-amarelo .data{background:url(riscos.webp) 0 0/300px auto,var(--preto)}
+.f-amarelo .fita::before{--fita:var(--preto)}
 .data{display:inline-block;background:url(riscos.webp) 0 0/300px auto,var(--musgo);color:var(--creme);font-weight:700;font-size:.9rem;padding:.4rem 1rem;margin:-1.4rem 0 .4rem -1.2rem;position:relative}
-.local{display:block;font-weight:600;font-size:.85rem;color:#55594F}
+.local{display:block;font-weight:600;font-size:.85rem;color:var(--musgo)}
 .evento figcaption{text-align:left}
 .evento .titulo-evento{display:block;font-weight:700;font-size:1.05rem}
 
@@ -186,7 +189,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .mais{margin-top:3rem}
 
 /* ── SUBPÁGINA DA MOÇÃO ── como no PDF a cores: aberturas de capítulo a cor, texto em folhas de papel */
-.f-papoila{--cor:var(--papoila);--tinta:var(--creme);--sombra:#A12A20;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--ocre);--destaque:var(--ocre)}
+.f-papoila{--cor:var(--papoila);--tinta:var(--creme);--sombra:var(--ponte);--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--ocre);--destaque:var(--ocre)}
 .capa-mocao .rosto{align-self:center}
 .sub-capa{font-size:1.15rem;line-height:1.5;margin:0 0 1rem}
 .sub-capa strong{font-size:1.45rem}
