@@ -45,7 +45,7 @@ freguesias leva as duas separadas por " / " (ex.: `data-freguesia="Lumiar / Carn
 
 Seguem os slides "Regras da marca", "Guia da marca" e "Cores do desenho":
 
-- AMPLIAR LISBOA sempre no canto inferior esquerdo, com o texto da Lista A no canto oposto. Mandato 2027/2029.
+- AMPLIAR LISBOA sempre no canto inferior esquerdo, com o texto da Lista A no canto oposto. Mandato 2026/2028.
 - Lettering e títulos em Freckle Face, texto em Avenir Next (Montserrat ou letra do sistema se não houver),
   nomes de pessoas em Permanent Marker.
 - Verde sempre pinheiro #3B6B4B. No pinheiro, LISBOA em papoila clara #F0574A. Sem lima, sem oliva, sem verde sobre vermelho.
@@ -62,7 +62,7 @@ Seguem os slides "Regras da marca", "Guia da marca" e "Cores do desenho":
 
 - **Capa** (papel): a ilustração a pastel numa polaroid ("Para Ampliar Lisboa"), AMPLIAR LISBOA em baixo à esquerda
   e a Lista A em baixo à direita.
-- **O nosso desejo político** (pêssego): três passagens da moção (LM 26/28) tal e qual, ao lado da ilustração
+- **O nosso desejo político** (pêssego): três passagens da moção (moção 2026/2028) tal e qual, ao lado da ilustração
   vertical, e o fecho "Para Ampliar o LIVRE, Para Ampliar Lisboa!".
 - **Os efetivos** (pinheiro) e **os suplentes** (terracota), pela ordem da lista, com os nomes completos. Até haver
   fotografia, a foto fica cor #D9D3C0, como nos posts. A 24 já tem a fotografia de exemplo.
