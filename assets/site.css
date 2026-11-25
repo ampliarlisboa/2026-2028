@@ -109,6 +109,9 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .vira:hover>.polaroid,.vira.virada>.polaroid{box-shadow:10px 12px 0 var(--sombra)}
 .verso .bio{margin:0;font-size:.82rem;line-height:1.4;color:var(--musgo);flex:1;display:flex;align-items:center;justify-content:center}
 .verso .bio.vazia{font-style:italic;opacity:.75}
+/* biografias longas: o verso não estica a polaroid; o texto desliza dentro */
+.vira>.verso:has(.bio.longa){contain:size;align-self:stretch;padding:.8rem .7rem}
+.verso .bio.longa{display:block;font-size:.66rem;line-height:1.35;text-align:left;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--papoila,#D9382C) transparent;overscroll-behavior:contain}
 .verso .assina{margin:0;line-height:1.15;color:var(--musgo)}
 .suplentes .verso{padding:.7rem .6rem}.suplentes .verso .bio{font-size:.72rem}
 /* foto inteira, sem zoom: a moldura segue as proporções da fotografia */
