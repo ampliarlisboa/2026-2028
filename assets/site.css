@@ -290,3 +290,8 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .ideias-form .botao[disabled]{opacity:.6;cursor:wait}
 .estado{margin:0;font-weight:700;min-height:1.4em}
 .estado.ok{color:var(--pinheiro)}.estado.erro{color:var(--papoila)}
+/* Notas de rodapé da moção */
+.nota{font-size:.82rem;line-height:1.45;margin:0 0 .6rem;opacity:.85;overflow-wrap:anywhere}
+.nota a{color:inherit}
+sup{font-size:.7em;line-height:0}
+ol.pontos li::marker{font-weight:700;color:var(--papoila)}
