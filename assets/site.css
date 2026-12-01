@@ -193,7 +193,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .desejo .polaroid img{aspect-ratio:4/5}
 .texto p{margin:0 0 1rem;max-width:40rem}
 .texto h3{font-weight:700;font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--titulo)}
-.fecho{font-family:var(--mao);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;color:var(--terracota);margin:2rem 0 0}
+.fecho{hyphens:none;-webkit-hyphens:none;text-align:left;font-family:var(--mao);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;color:var(--terracota);margin:2rem 0 0}
 
 /* ── OBJETIVOS ── A, B, C, D */
 .objetivos{list-style:none;margin:0 0 3.5rem;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
@@ -309,3 +309,6 @@ sup.ref a{text-decoration:none;font-weight:700;color:var(--papoila);padding:0 .1
   background-repeat:no-repeat;background-size:100% 100%}
 .abre .envolve{display:flex;flex-direction:column-reverse;align-items:flex-start}
 .abre .traco{margin:.6rem 0 0}
+
+.fecho .inteiro{white-space:nowrap}
+.folha .texto p.fecho,.folha .colunas p.fecho{hyphens:none;-webkit-hyphens:none;text-align:left}
