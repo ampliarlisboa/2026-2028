@@ -9,16 +9,16 @@
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icone-180.png">
   <link rel="preload" href="assets/gochi-hand.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=pelinhos1">
+  <link rel="stylesheet" href="assets/site.css?v=pelinhos2">
 </head>
 <body class="fundo f-papel">
 <a class="salta" href="#indice">Saltar para o índice</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="pastel" x="-5%" y="-10%" width="110%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
     <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="9" result="g"/>
-    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 3.05" result="ga"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.85" result="ga"/>
     <feComposite in="d" in2="ga" operator="in"/>
   </filter>
 </svg>
