@@ -69,8 +69,8 @@ document.addEventListener('keydown', e => {
     const f = p.dataset.f, gente = porFreg[f] || [];
     info.querySelector('h3').textContent = f;
     info.querySelector('p').textContent = gente.length
-      ? `${gente.length} ${gente.length > 1 ? 'pessoas da lista vivem' : 'pessoa da lista vive'} aqui.`
-      : 'Ainda ninguém da lista vive aqui.';
+      ? `${gente.length} ${gente.length > 1 ? 'pessoas da lista contribuem' : 'pessoa da lista contribui'} aqui.`
+      : 'Ainda ninguém da lista contribui aqui.';
     const ul = info.querySelector('.quem');
     ul.replaceChildren(...gente.map(li => {
       const novo = li.cloneNode(true);
