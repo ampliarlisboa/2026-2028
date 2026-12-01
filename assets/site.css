@@ -30,7 +30,7 @@ a{color:inherit}
 /* ── PAPEL ANTIGO ─────────────────────────────────────────
    Cada fundo é uma cor + riscos de pastel (riscos.webp, mosaico tirado dos posts).
    As fotografias de pessoas nunca levam papel por cima.                         */
-.fundo{background:url(riscos.webp) 0 0/500px auto,var(--cor);color:var(--tinta);
+.fundo{background:var(--cor);color:var(--tinta);
   --cor:var(--papel);--tinta:var(--musgo);--sombra:#CFC6AE;--titulo:var(--musgo);--ampliar:var(--pinheiro);--lisboa:var(--papoila);--destaque:var(--papoila)}
 .f-papel{--cor:var(--papel)}
 .f-pinheiro{--cor:var(--pinheiro);--tinta:var(--creme);--sombra:#2A4E36;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--papoila-clara);--destaque:var(--ocre)}
@@ -76,7 +76,7 @@ section{padding-block:clamp(3.5rem,8vw,6rem)}
 .polaroid img,.polaroid .foto{display:block;aspect-ratio:1;width:100%;object-fit:cover;background:var(--foto)}
 .polaroid.larga img{aspect-ratio:5/4}
 .polaroid figcaption{text-align:center;padding:.6rem .2rem .75rem;line-height:1.15;color:var(--musgo)}
-.polaroid .nome{font-family:var(--nome);font-size:1.02rem}
+.polaroid .nome{font-family:var(--nome);font-size:1.02rem;font-weight:700}
 .polaroid .num{font-family:var(--nome);color:var(--papoila);margin-right:.3rem}
 .polaroid small{display:block;font:500 .78rem/1.3 var(--texto);color:var(--musgo);margin-top:.15rem}
 .f-amarelo .polaroid .num{color:var(--preto)}
@@ -152,7 +152,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 
 /* ── PROPOSTAS ── cards creme com número em Freckle Face */
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:2rem 1.6rem;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}
-.card{background:url(riscos.webp) 0 0/500px auto,var(--creme);color:var(--musgo);padding:1.2rem 1.4rem 1.5rem;height:100%;box-shadow:7px 8px 0 var(--sombra)}
+.card{background:var(--creme);color:var(--musgo);padding:1.2rem 1.4rem 1.5rem;height:100%;box-shadow:7px 8px 0 var(--sombra)}
 .cards li:nth-child(odd) .card{rotate:-1deg}.cards li:nth-child(even) .card{rotate:.8deg}
 .card,.objetivos li{transition:scale .4s var(--suave),rotate .4s var(--suave),box-shadow .4s var(--suave)}
 .cards li{position:relative}
@@ -169,9 +169,9 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
   -webkit-mask:var(--rasgo) right/14px 100% no-repeat,linear-gradient(#000 0 0) left/calc(100% - 12px) 100% no-repeat;mask:var(--rasgo) right/14px 100% no-repeat,linear-gradient(#000 0 0) left/calc(100% - 12px) 100% no-repeat}
 .f-amarelo .rotulo{color:var(--preto)}
 /* No amarelo, o que seria verde ou vermelho passa a preto: data e fitas */
-.f-amarelo .data{background:url(riscos.webp) 0 0/300px auto,var(--preto)}
+.f-amarelo .data{background:var(--preto)}
 .f-amarelo .fita::before{--fita:var(--preto)}
-.data{display:inline-block;background:url(riscos.webp) 0 0/300px auto,var(--musgo);color:var(--creme);font-weight:700;font-size:.9rem;padding:.4rem 1rem;margin:-1.4rem 0 .4rem -1.2rem;position:relative}
+.data{display:inline-block;background:var(--musgo);color:var(--creme);font-weight:700;font-size:.9rem;padding:.4rem 1rem;margin:-1.4rem 0 .4rem -1.2rem;position:relative}
 .local{display:block;font-weight:600;font-size:.85rem;color:var(--musgo)}
 .evento figcaption{text-align:left}
 .evento .titulo-evento{display:block;font-weight:700;font-size:1.05rem}
@@ -197,7 +197,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 
 /* ── OBJETIVOS ── A, B, C, D */
 .objetivos{list-style:none;margin:0 0 3.5rem;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
-.objetivos li{display:flex;gap:.8rem;align-items:baseline;font-weight:600;font-size:.95rem;background:url(riscos.webp) 0 0/500px auto,var(--creme);color:var(--musgo);padding:1rem 1.1rem;box-shadow:6px 7px 0 var(--sombra)}
+.objetivos li{display:flex;gap:.8rem;align-items:baseline;font-weight:600;font-size:.95rem;background:var(--creme);color:var(--musgo);padding:1rem 1.1rem;box-shadow:6px 7px 0 var(--sombra)}
 .objetivos li:nth-child(odd){rotate:-.8deg}.objetivos li:nth-child(even){rotate:.7deg}
 .objetivos .l{font-family:var(--mao);font-size:2.2rem;line-height:1;color:var(--papoila);flex:none}
 .capitulo{font-family:var(--mao);font-weight:400;font-size:1.7rem;color:var(--titulo);margin:3.2rem 0 1.4rem}
@@ -247,7 +247,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .seta-l{color:var(--papoila);font-weight:700}
 .seta{padding-left:1.6rem}
 .crono{list-style:none;counter-reset:c;margin:0 0 1.5rem;padding:0;display:grid;gap:.8rem}
-.crono li{counter-increment:c;display:flex;gap:.9rem;align-items:baseline;background:url(riscos.webp) 0 0/500px auto,var(--creme);padding:.75rem 1rem;box-shadow:5px 6px 0 var(--sombra);transition:scale .4s var(--suave),rotate .4s var(--suave)}
+.crono li{counter-increment:c;display:flex;gap:.9rem;align-items:baseline;background:var(--creme);padding:.75rem 1rem;box-shadow:5px 6px 0 var(--sombra);transition:scale .4s var(--suave),rotate .4s var(--suave)}
 .crono li::before{content:counter(c,decimal-leading-zero);font-family:var(--mao);font-size:1.5rem;color:var(--papoila);line-height:1}
 .crono li:nth-child(odd){rotate:-.6deg}.crono li:nth-child(even){rotate:.5deg}
 .crono li:hover{scale:1.03;rotate:0deg}
