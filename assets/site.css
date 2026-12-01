@@ -43,7 +43,8 @@ a{color:inherit}
 .fundo:not(.f-papel){background:url(riscos.webp) 0 0/500px auto,var(--cor)}
 
 /* Lettering AMPLIAR LISBOA: Gochi Hand com contorno rugoso de pastel (filtro #pastel) */
-.pastel{filter:url(#pastel)}
+/* Letras lisas: a textura fica só no fundo */
+.pastel{filter:none}
 .marca{margin:0;font-family:var(--mao);font-weight:400;line-height:.86;font-size:clamp(2.8rem,9vw,5.6rem);text-transform:uppercase}
 .marca span{display:block;color:var(--c)}
 .marca span:first-child{--c:var(--ampliar)}
