@@ -39,6 +39,8 @@ a{color:inherit}
 /* No amarelo: AMPLIAR a branco; o que seria verde ou vermelho passa a preto */
 .f-amarelo{--cor:var(--amarelo);--tinta:var(--preto);--sombra:#C58A35;--titulo:var(--preto);--ampliar:var(--branco);--lisboa:var(--preto);--destaque:var(--preto)}
 .f-pessego{--cor:var(--pessego);--sombra:#D8BFA4;--titulo:var(--terracota)}
+/* Textura de pastel só nos fundos de cor (o papel fica liso) */
+.fundo:not(.f-papel){background:url(riscos.webp) 0 0/500px auto,var(--cor)}
 
 /* Lettering AMPLIAR LISBOA: Gochi Hand com contorno rugoso de pastel (filtro #pastel) */
 .pastel{filter:url(#pastel)}
