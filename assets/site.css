@@ -38,7 +38,7 @@ a{color:inherit}
 .f-rio{--cor:var(--rio);--tinta:var(--creme);--sombra:#2E5F8A;--titulo:var(--creme);--ampliar:var(--creme);--lisboa:var(--ocre);--destaque:var(--ocre)}
 /* No amarelo: AMPLIAR a branco; o que seria verde ou vermelho passa a preto */
 .f-amarelo{--cor:var(--amarelo);--tinta:var(--preto);--sombra:#C58A35;--titulo:var(--preto);--ampliar:var(--branco);--lisboa:var(--preto);--destaque:var(--preto)}
-.f-pessego{--cor:var(--pessego);--sombra:#D8BFA4;--titulo:var(--terracota)}
+.f-pessego{--cor:var(--pessego);--sombra:#D8BFA4;--titulo:var(--ponte)}
 /* Textura de pastel só nos fundos de cor (o papel fica liso) */
 .fundo:not(.f-papel){background:url(riscos.webp) 0 0/500px auto,var(--cor)}
 
@@ -196,7 +196,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .desejo .polaroid img{aspect-ratio:4/5}
 .texto p{margin:0 0 1rem;max-width:40rem}
 .texto h3{font-weight:700;font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--titulo)}
-.fecho{hyphens:none;-webkit-hyphens:none;text-align:left;font-family:var(--mao);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;color:var(--terracota);margin:2rem 0 0}
+.fecho{hyphens:none;-webkit-hyphens:none;text-align:left;font-family:var(--mao);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;color:var(--ponte);margin:2rem 0 0}
 
 /* ── OBJETIVOS ── A, B, C, D */
 .objetivos{list-style:none;margin:0 0 3.5rem;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
@@ -244,7 +244,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 .pontos ul{padding-left:1.1rem;margin:.4rem 0 0}
 .pontos .sub{display:block;margin-top:.35rem}
 .sep{text-align:center;color:var(--papoila)}
-.folha .fecho{color:var(--terracota);break-inside:avoid}
+.folha .fecho{color:var(--ponte);break-inside:avoid}
 .letra{margin-bottom:1.1rem}
 .letra .l{font-family:var(--mao);font-size:2rem;line-height:1;color:var(--papoila)}
 .seta-l{color:var(--papoila);font-weight:700}
