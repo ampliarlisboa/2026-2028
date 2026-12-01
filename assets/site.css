@@ -62,7 +62,7 @@ section{padding-block:clamp(3.5rem,8vw,6rem)}
 /* Topo */
 .topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
 .topo nav ul{display:flex;flex-wrap:wrap;gap:.5rem .6rem;list-style:none;margin:0;padding:0}
-.topo nav a{display:block;font-family:var(--mao);font-size:1.1rem;text-decoration:none;color:var(--pinheiro);background:var(--creme);padding:.2rem .7rem;box-shadow:3px 3px 0 #CFC6AE}
+.topo nav a{display:block;font-family:var(--mao);font-size:1.1rem;text-decoration:none;color:var(--papoila);background:var(--creme);padding:.2rem .7rem;box-shadow:3px 3px 0 #CFC6AE}
 .topo nav li:nth-child(odd) a{rotate:-1.5deg}.topo nav li:nth-child(even) a{rotate:1.2deg}
 .topo nav a:hover{color:var(--papoila);rotate:0deg}
 
@@ -228,7 +228,7 @@ li:nth-child(8n+7)>.fita{--fita:var(--ceu)} li:nth-child(8n)>.fita{--fita:var(--
 @media (min-width:60rem){.colunas{columns:2;column-gap:3.5rem}}
 .colunas>*{break-inside:avoid-column}
 .colunas p{margin:0 0 .9rem}
-.colunas h3,.colunas h4{font-family:var(--mao);font-weight:400;color:var(--pinheiro);line-height:1.1;break-after:avoid}
+.colunas h3,.colunas h4{font-family:var(--mao);font-weight:400;color:var(--papoila);line-height:1.1;break-after:avoid}
 .colunas h3{font-size:1.75rem;margin:0 0 .8rem}
 .colunas h4{font-size:1.4rem;margin:1.8rem 0 .5rem}
 .colunas h5{font-size:1.02rem;font-weight:700;margin:1.3rem 0 .4rem;break-after:avoid}
