@@ -315,3 +315,10 @@ sup.ref a{text-decoration:none;font-weight:700;color:var(--papoila);padding:0 .1
 
 .fecho .inteiro{white-space:nowrap}
 .folha .texto p.fecho,.folha .colunas p.fecho{hyphens:none;-webkit-hyphens:none;text-align:left}
+/* mapa: polaroids um pouco maiores */
+.mapa .pol{scale:1.25}.mapa .pol:hover{scale:1.75}
+.mais.topo-mais{margin:0 0 2rem}
+/* voltar ao topo */
+.ao-topo{position:fixed;right:1rem;bottom:1rem;z-index:50;font-family:var(--mao);font-size:1.1rem;text-decoration:none;color:var(--papoila);background:var(--creme);padding:.35rem .8rem;box-shadow:3px 3px 0 #CFC6AE;rotate:-2deg;opacity:0;pointer-events:none;transition:opacity .3s}
+.ao-topo.ve{opacity:1;pointer-events:auto}
+.ao-topo:hover{rotate:0deg}

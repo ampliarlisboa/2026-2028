@@ -111,3 +111,14 @@ document.addEventListener('keydown', e => {
     if (p) mostra(p);
   }));
 })();
+
+// Botão "voltar ao topo", aparece depois de descer um pouco
+(() => {
+  const b = document.createElement('a');
+  b.href = '#'; b.className = 'ao-topo'; b.textContent = '↑ Topo';
+  b.setAttribute('aria-label', 'Voltar ao topo');
+  b.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(b);
+  const ver = () => b.classList.toggle('ve', window.scrollY > 600);
+  addEventListener('scroll', ver, { passive: true }); ver();
+})();
